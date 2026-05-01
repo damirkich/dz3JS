@@ -1,0 +1,141 @@
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, 'Segoe UI', 'Roboto', sans-serif;
+      background: linear-gradient(145deg, #f5f7fc 0%, #e9eef4 100%);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Контейнер галереї */
+    .gallery {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      padding: 1rem;
+    }
+
+    /* Стиль картки зображення */
+    .image-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.02);
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .image-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 
+      Основні стилі для img:
+      - мінімальна висота (щоб не руйнувався layout до завантаження)
+      - фоновий колір для плейсхолдера
+      - плавний перехід для анімації появи
+    */
+    img {
+      display: block;
+      width: 100%;
+      height: 220px;                /* фіксована висота для єдиності, але адаптивна ширина */
+      object-fit: cover;           /* зображення заповнює блок без спотворень */
+      background-color: #e2e8f0;   /* сіруватий фон, поки не завантажено */
+      transition: 0.3s ease;
+      opacity: 0;/* початково прозоре, потім з'являється */
+      filter: blur(3px);
+    }
+
+    /* Клас, який додається після успішного завантаження – плавна поява */
+    img.loaded {
+      opacity: 1;
+      filter: blur(0);
+      background-color: #ffffff;
+    }
+
+    /* Підпис під зображенням (для контексту) */
+    .image-caption {
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #1e293b;
+      background: #ffffff;
+      text-align: center;
+      font-weight: 500;
+      border-top: 1px solid #eef2f6;
+    }
+
+    /* Заголовок та елементи керування */
+    .controls {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: #1e3c72;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.75rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    button:hover {
+      background: #0f2b4f;
+      transform: scale(0.97);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    h1 {
+      color: #0a2540;
+      margin-bottom: 1rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .info {
+      background: #fef9e3;
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      color: #7c5c00;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 3rem;
+      color: #5b6e8c;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 1rem;
+      }
+      .gallery {
+        gap: 1rem;
+      }
+      img {
+        height: 180px;
+      }
+    }

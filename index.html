@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Ліниве завантаження зображень <br><span style="font-size: 1rem;">Lazy Loading + Intersection Observer</span></h1>
+<div class="info">
+   Зображення завантажуються ТІЛЬКИ коли з'являються в зоні видимості. Прокрутіть вниз — побачите ефект.
+</div>
+
+<div class="controls">
+  <button id="forceLoadBtn"> Завантажити ВСІ зображення зараз</button>
+  <button id="resetBtn">Скинути (лише спостерігачі)</button>
+</div>
+
+<div class="gallery" id="galleryContainer">
+  <!-- 
+    Всі зображення будуть генеруватися через JS для зручності.
+    Атрибут data-src містить справжнє посилання на зображення (висока роздільна здатність).
+    src спочатку порожній або плейсхолдер, але ми задамо маленький data:image щоб уникнути помилок.
+    Для кращого UX — src="data:image/svg+xml,..." фоновий плейсхолдер.
+  -->
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
